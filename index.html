@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>riley's corner</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+* { box-sizing: border-box; }
+:root { color-scheme: dark; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 20px; color: #f5f5f5; font: 17px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #000; }
+.site { width: min(100%, 900px); animation: arrive .8s cubic-bezier(.2,.8,.2,1) both; }
+.window { position: relative; background: linear-gradient(135deg,#ffffff20,#ffffff08 55%,#ffffff12); border: 1px solid #ffffff38; border-radius: 24px; box-shadow: 0 18px 65px #ffffff0b, inset 0 1px 1px #ffffff55, inset 0 -1px 2px #ffffff18; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); overflow: hidden; transition: box-shadow .4s, border-color .4s; }
+.window:hover { border-color: #ffffff60; box-shadow: 0 18px 70px #ffffff12, inset 0 1px 1px #ffffff70; }
+.window::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 35%, #ffffff09 48%, transparent 61%); transform: translateX(-100%); animation: shimmer 8s ease-in-out infinite; }
+header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ffffff18; padding: 12px 16px; gap: 8px; }
+header > strong { padding: 6px 8px; color: #fff; }
+nav { display: flex; padding: 3px; border-radius: 99px; background: #ffffff0b; border: 1px solid #ffffff20; }
+nav a { padding: 8px 16px; color: #bcbcbc; text-decoration: none; border-radius: 99px; transition: background .25s, color .25s, transform .25s, box-shadow .25s; }
+nav a:hover, nav a.active { background: #ffffff24; color: #fff; box-shadow: 0 2px 7px #0005, inset 0 1px 1px #ffffff45; }
+nav a:hover { transform: translateY(-1px); } nav a:active { transform: scale(.94); }
+main { padding: 24px; min-height: 240px; }
+section { display: none; } section:target { display: block; animation: reveal .35s ease both; } body:not(:has(section:target)) #about { display: block; animation: reveal .35s ease both; }
+.profile { display: flex; align-items: flex-start; gap: 24px; }
+.bio-card { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; min-height: 180px; padding: 18px 20px; border: 1px solid #ffffff20; border-radius: 18px; background: linear-gradient(135deg,#ffffff10,#ffffff05); box-shadow: inset 0 1px 1px #ffffff12; }
+.bio-flag { display: flex; justify-content: flex-end; margin-top: auto; padding-top: 12px; }
+@media(max-width: 600px) { .bio-card { width: 100%; min-height: 0; padding: 16px; } }
+figure { margin: 0; flex: 0 0 180px; text-align: center; color: #bcbcbc; font-size: 14px; }
+.avatar { width: 180px; height: 180px; object-fit: cover; display: grid; place-items: center; background: linear-gradient(145deg,#ffffff25,#ffffff08); border: 1px solid #ffffff35; border-radius: 17px; color: #fff; font: 44px monospace; box-shadow: inset 0 1px 2px #ffffff35; transition: transform .35s, box-shadow .35s; }
+.avatar:hover { transform: scale(1.04) rotate(-2deg); box-shadow: 0 5px 20px #ffffff12; }
+figcaption { margin-top: 4px; } p { margin: 0 0 7px; } p:last-child { margin-bottom: 0; } a { color: #fff; }
+@keyframes arrive { from { opacity: 0; transform: translateY(18px) scale(.97); filter: blur(5px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes reveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { 0%,65% { transform: translateX(-100%); } 90%,100% { transform: translateX(100%); } }
+@media(max-width: 600px) { .profile { flex-direction: column; } figure { flex-basis: auto; } nav a { padding: 5px 8px; } body { font-size: 15px; } main { padding: 16px; } }
+@media(prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+.avatar-stack { position: relative; width: 180px; height: 180px; transition: transform .35s; }
+button.avatar-stack { display: block; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
+button.avatar-stack:focus-visible { outline: 2px solid #fff; outline-offset: 5px; border-radius: 50%; }
+.avatar-stack:hover { transform: scale(1.04) rotate(-2deg); }
+.avatar-stack .avatar { border-radius: 50%; overflow: hidden; }
+.avatar-stack .avatar:hover { transform: none; }
+.avatar-stack img.profile-photo { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.avatar-stack .decoration { position: absolute; width: 120%; height: 120%; top: -10%; left: -10%; pointer-events: none; object-fit: contain; }
+.avatar-stack [hidden] { display: none !important; }
+
+header > #heading[hidden] { display: none !important; }
+header > nav { margin-left: auto; flex: 0 0 auto; align-self: center; }
+.now-playing[hidden], .now-playing [hidden] { display: none !important; }
+.now-playing { width: min(100%,252px); flex: 0 1 auto; align-self: center; min-width: 0; background: #080808; border: 1px solid #ffffff2c; border-radius: 30px; box-shadow: 0 4px 14px #0005, inset 0 1px 1px #ffffff18; overflow: hidden; transition: width .38s cubic-bezier(.22,1,.36,1), border-radius .38s, border-color .25s; animation: reveal .35s ease both; }
+.now-playing[data-state="playing"]:hover, .now-playing.is-expanded { border-color: #ffffff55; }
+.now-playing.is-expanded { width: min(100%,340px); border-radius: 22px; }
+.island-toggle { width: 100%; display: flex; align-items: center; gap: 9px; padding: 6px 9px 6px 6px; color: inherit; background: transparent; border: 0; border-radius: inherit; text-align: left; font: inherit; cursor: pointer; }
+.island-toggle:disabled { cursor: default; opacity: 1; }
+.now-playing:not([data-state="playing"]) .equalizer { display: none; }
+.island-toggle:focus-visible, .spotify-link:focus-visible { outline: 2px solid #eee; outline-offset: -3px; }
+.album-art { position: relative; display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; overflow: hidden; background: #ffffff12; color: #aaa; font-size: 16px; transition: width .35s, height .35s, flex-basis .35s, border-radius .35s; }
+.album-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.is-expanded .album-art { width: 48px; height: 48px; flex-basis: 48px; border-radius: 12px; }
+.track-info { flex: 1; min-width: 0; }
+.track-title, .track-artist { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 1.35; }
+.track-title { font-size: 13px; font-weight: 650; }
+.track-artist { color: #aaa; font-size: 11px; }
+.is-expanded .track-title, .is-expanded .track-artist { white-space: normal; overflow-wrap: anywhere; }
+.is-expanded .track-title { font-size: 14px; }
+.equalizer { flex: 0 0 18px; height: 16px; display: flex; justify-content: space-around; align-items: center; }
+.equalizer i { display: block; width: 2px; height: 13px; border-radius: 2px; background: #ddd; transform: scaleY(.4); animation: equalize .9s ease-in-out infinite alternate; }
+.equalizer i:nth-child(2) { animation-delay: -.6s; }
+.equalizer i:nth-child(3) { animation-delay: -.3s; }
+.equalizer i:nth-child(4) { animation-delay: -.75s; }
+@keyframes equalize { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+.island-details { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .38s cubic-bezier(.22,1,.36,1), opacity .22s; }
+.is-expanded .island-details { grid-template-rows: 1fr; opacity: 1; }
+.island-details-inner { min-height: 0; overflow: hidden; }
+.island-detail-content { padding: 4px 12px 12px; }
+.track-progress { height: 4px; background: #ffffff25; border-radius: 99px; overflow: hidden; margin-top: 4px; }
+.track-fill { width: 0%; height: 100%; background: #f5f5f5; border-radius: inherit; transition: width .25s linear; }
+.track-times { display: flex; justify-content: space-between; color: #bcbcbc; font-size: 11px; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.music-links { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+.spotify-link { display: inline-grid; place-items: center; width: 34px; height: 34px; margin: 0; padding: 0; text-decoration: none; color: #f5f5f5; border-radius: 50%; background-color: #ffffff00; transition: background-color .3s cubic-bezier(.2,.65,.3,1); }
+.spotify-link .fa-icon { display: block; width: 25px; height: 25px; transform: scale(1); transform-origin: center; transition: transform .32s cubic-bezier(.2,.65,.3,1); pointer-events: none; }
+@media (hover: hover) {
+  .spotify-link:hover { background-color: #ffffff16; }
+  .spotify-link:hover .fa-icon { transform: scale(1.1); }
+}
+.spotify-link:active .fa-icon { transform: scale(.93); transition-duration: .14s; }
+@media (prefers-reduced-motion: reduce) { .spotify-link:hover .fa-icon, .spotify-link:active .fa-icon { transform: none; } }
+.track-info.changed { animation: reveal .35s ease both; }
+@media(max-width: 500px) {
+  .island-toggle { gap: 6px; padding: 5px 7px 5px 5px; }
+  .album-art { width: 27px; height: 27px; flex-basis: 27px; }
+  .equalizer { display: none; }
+  header:has(.now-playing.is-expanded:not([hidden])) { flex-wrap: wrap; }
+  .now-playing.is-expanded { width: 100%; flex-basis: 100%; }
+  .is-expanded .equalizer { display: flex; }
+}
+@media(max-width: 360px) { body { padding: 12px; } header { padding: 8px; gap: 4px; } nav a { padding: 5px 6px; } }
+
+.friend-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.friend { display: flex; align-items: center; gap: 14px; padding: 14px; min-width: 0; border-radius: 18px; border: 1px solid #ffffff20; background: linear-gradient(135deg,#ffffff10,#ffffff05); box-shadow: inset 0 1px 1px #ffffff12; transition: background .25s, border-color .25s, transform .25s; }
+.friend:hover { border-color: #ffffff48; background: #ffffff13; transform: translateY(-2px); }
+.friend-avatar { position: relative; display: grid; place-items: center; width: 64px; height: 64px; flex: 0 0 64px; border-radius: 50%; overflow: hidden; background: #ffffff12; color: #bbb; font-size: 21px; }
+.friend-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+
+.friend-avatar { animation: friendFloat 3.4s ease-in-out infinite; transition: transform .38s cubic-bezier(.2,.8,.25,1.5), box-shadow .3s; }
+.friend:nth-child(2) .friend-avatar { animation-delay: -.85s; }
+.friend:nth-child(3) .friend-avatar { animation-delay: -1.7s; }
+.friend:nth-child(4) .friend-avatar { animation-delay: -2.55s; }
+.friend:hover .friend-avatar { transform: scale(1.12) rotate(-6deg); box-shadow: 0 0 0 2px #ffffff55, 0 0 20px #ffffff24; }
+.friend:nth-child(even):hover .friend-avatar { transform: scale(1.12) rotate(6deg); }
+@keyframes friendFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+@media(prefers-reduced-motion: reduce) { .friend:hover .friend-avatar, .friend:nth-child(even):hover .friend-avatar { transform: none; } }
+.friend-avatar img[hidden] { display: none; }
+.friend-info { display: flex; flex: 1 1 auto; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.friend-name { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.friend-flag { display: block; margin-left: auto; width: 88px; height: 31px; max-width: 100%; object-fit: contain; flex: 0 0 auto; image-rendering: pixelated; }
+@media(max-width: 700px) { .friend-list { grid-template-columns: 1fr; gap: 9px; } .friend { padding: 10px 12px; } .friend-avatar { width: 48px; height: 48px; flex-basis: 48px; } }
+
+button.friend-avatar { border: 0; padding: 0; font-family: inherit; cursor: pointer; }
+button.friend-avatar:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.flag-link, .flag-split { display: block; position: relative; margin-left: auto; flex: 0 0 88px; width: 88px; height: 31px; border-radius: 2px; }
+.flag-link .friend-flag, .flag-split .friend-flag { margin: 0; }
+.flag-link:hover, .flag-half:hover { filter: brightness(1.12); box-shadow: 0 0 0 1px #ffffff80; }
+.flag-half { position: absolute; inset: 0 auto 0 0; width: 50%; border-radius: 2px 0 0 2px; }
+.flag-half:last-child { left: 50%; border-radius: 0 2px 2px 0; }
+.flag-half:hover { background: #ffffff18; }
+.flag-link:focus-visible, .flag-half:focus-visible { outline: 2px solid #fff; outline-offset: 3px; z-index: 1; }
+.avatar-preview[hidden], .preview-photo[hidden] { display: none !important; }
+.avatar-preview { position: fixed; inset: 0; z-index: 99998; display: grid; place-items: center; padding: 24px; background: #000b; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: reveal .23s ease both; }
+.preview-panel { position: relative; width: min(100%, 490px); max-height: calc(100dvh - 48px); overflow: auto; padding: 10px; background: linear-gradient(145deg,#353535e8,#141414f5); border: 1px solid #ffffff40; border-radius: 24px; box-shadow: 0 20px 70px #0009,inset 0 1px 1px #ffffff4d; animation: arrive .3s cubic-bezier(.2,.8,.2,1) both; }
+.preview-close { position: absolute; top: 16px; right: 16px; z-index: 2; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #ffffff30; background: #0009; color: #fff; font-family: inherit; font-size: 24px; line-height: 1; cursor: pointer; }
+.preview-close { padding: 0; }
+.preview-minus { display: block; width: 12px; height: 2px; background: currentColor; border-radius: 2px; }
+.preview-close:hover { background: #ffffff30; }
+.preview-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.preview-image { display: grid; place-items: center; position: relative; width: 100%; aspect-ratio: 1; max-height: calc(100dvh - 72px); border-radius: 15px; overflow: hidden; background: #0008; }
+.preview-initial { font-size: 72px; color: #aaa; }
+.preview-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+@media(max-width: 360px) { .friend-info { gap: 6px; } .friend { gap: 10px; } }
+
+header { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; }
+header > .now-playing { grid-column: 1; grid-row: 1; justify-self: start; }
+header > .london-clock { grid-column: 2; grid-row: 1; justify-self: center; }
+header > nav { grid-column: 3; grid-row: 1; justify-self: end; margin-left: 0; }
+.london-clock { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; padding: 4px 6px; white-space: nowrap; }
+.london-date { font-size: 11px; color: #bcbcbc; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.london-clock time { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .015em; }
+@media(max-width: 730px) {
+  header { grid-template-columns: minmax(0,1fr) auto; }
+  header > .london-clock { grid-row: 1; grid-column: 1 / -1; }
+  header > .now-playing { grid-row: 2; grid-column: 1; }
+  header > nav { grid-row: 2; grid-column: 2; }
+}
+@media(max-width: 500px) {
+  header:has(.now-playing.is-expanded) > .now-playing { grid-row: 2; grid-column: 1 / -1; }
+  header:has(.now-playing.is-expanded) > nav { grid-row: 3; grid-column: 1 / -1; }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    align-items: safe center;
+    justify-items: center;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .site { width: 100%; min-width: 0; }
+  .window { border-radius: 22px; }
+  header { grid-template-columns: minmax(0,1fr); gap: 10px; padding: 12px; }
+  header > .london-clock { grid-column: 1; grid-row: 1; padding: 3px 0; }
+  .london-clock time { font-size: 17px; }
+  header > .now-playing,
+  header:has(.now-playing.is-expanded) > .now-playing {
+    grid-column: 1; grid-row: 2; width: 100%; max-width: 100%; justify-self: stretch;
+  }
+  header > nav,
+  header:has(.now-playing.is-expanded) > nav {
+    grid-column: 1; grid-row: 3; justify-self: stretch; width: 100%; min-width: 0; margin: 0;
+  }
+  nav { padding: 3px; }
+  nav a { display: grid; place-items: center; flex: 1 1 0; min-width: 0; min-height: 44px; padding: 8px 4px; font-size: 15px; text-align: center; }
+  .island-toggle { min-height: 48px; padding: 7px 12px 7px 7px; gap: 10px; }
+  .album-art { width: 34px; height: 34px; flex-basis: 34px; }
+  .track-title { font-size: 14px; }
+  .track-artist { font-size: 12px; }
+  .equalizer { display: flex; }
+  .island-detail-content { padding: 4px 14px 12px; }
+  .spotify-link { width: 44px; height: 44px; }
+  .spotify-link .fa-icon { width: 26px; height: 26px; }
+  main { padding: 16px 14px; min-height: 0; }
+  .profile { align-items: center; gap: 17px; }
+  .profile figure { padding-top: 8px; flex: 0 0 auto; }
+  .avatar-stack, .avatar-stack .avatar { width: clamp(112px, 34vw, 150px); height: clamp(112px, 34vw, 150px); }
+  figcaption { font-size: 14px; margin-top: 8px; }
+  .bio-card { width: 100%; padding: 15px; min-height: 0; overflow-wrap: anywhere; }
+  .bio-flag { padding-top: 10px; }
+  .friend-list { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .friend { min-height: 76px; gap: 12px; padding: 12px; }
+  .friend-avatar { width: 52px; height: 52px; flex-basis: 52px; }
+  .friend-info { gap: 8px; }
+  .friend-name { font-size: 16px; }
+  .flag-link, .flag-split { height: 44px; display: flex; align-items: center; }
+  .flag-half { height: 44px; }
+  .flag-half:hover { background: transparent; box-shadow: none; }
+  .avatar-preview { padding: 12px; }
+  .preview-panel { width: min(100%,490px); max-height: calc(100dvh - 24px); padding: 8px; overflow: auto; border-radius: 20px; }
+  .preview-image { max-height: calc(100dvh - 44px); }
+  .preview-close { width: 44px; height: 44px; top: 14px; right: 14px; }
+}
+@media (max-width: 340px) {
+  header { padding: 10px; gap: 8px; }
+  nav a { font-size: 14px; }
+  main { padding: 12px; }
+  .friend { gap: 8px; padding: 10px; }
+  .friend-avatar { width: 48px; height: 48px; flex-basis: 48px; }
+  .friend-info { gap: 6px; }
+}
+@media (hover: none) {
+  nav a:hover, .avatar-stack:hover, .avatar:hover, .friend:hover, .friend:hover .friend-avatar, .friend:nth-child(even):hover .friend-avatar { transform: none; }
+  .friend:hover .friend-avatar, .friend:nth-child(even):hover .friend-avatar { box-shadow: none; }
+  nav a:not(.active):hover { background: transparent; color: #bcbcbc; box-shadow: none; }
+}
+
+.contact-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); align-items: center; justify-items: center; gap: 24px clamp(12px,3vw,32px); max-width: 548px; min-height: 190px; margin: 0 auto; padding: 10px 0; }
+.contact-app { display: flex; flex-direction: column; align-items: center; gap: 9px; text-decoration: none; color: #e8e8e8; min-width: 0; width: 100%; border-radius: 20px; -webkit-tap-highlight-color: transparent; }
+.app-icon { display: grid; place-items: center; width: clamp(64px,17vw,84px); aspect-ratio: 1; border: 1px solid #ffffff30; border-radius: 24%; background: linear-gradient(145deg,#ffffff20,#ffffff08); box-shadow: inset 0 1px 1px #ffffff32,0 6px 15px #0003; transition: transform .32s cubic-bezier(.2,.65,.3,1), box-shadow .32s, border-color .32s, background-color .32s; }
+.app-icon .fa-icon { display: block; font-size: 35px; line-height: 1; color: #fff; pointer-events: none; }
+.contact-label { font-size: 13px; color: #cfcfcf; line-height: 1.4; }
+.contact-app:focus-visible { outline: none; }
+.contact-app:focus-visible .app-icon { outline: 2px solid #fff; outline-offset: 3px; }
+@media(hover: hover) {
+  .contact-app:hover .app-icon { transform: scale(1.08) translateY(-3px); border-color: #ffffff65; box-shadow: inset 0 1px 1px #ffffff70,0 8px 24px #ffffff18; }
+}
+.contact-app:active .app-icon { transform: scale(.94); transition-duration: .15s; }
+@media(max-width: 600px) { .contact-grid { min-height: 158px; gap: 20px 8px; padding: 16px 0; } .contact-label { font-size: 12px; } .contact-grid .app-icon { width: clamp(52px,15vw,72px); } }
+@media(max-width: 350px) { .contact-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 12px; } .contact-grid .app-icon { width: 64px; } }
+@media(prefers-reduced-motion: reduce) { .contact-app:hover .app-icon, .contact-app:active .app-icon { transform: none; } }
+
+.icon-nav { position: relative; isolation: isolate; display: grid; --selected-tab: 104px; --inactive-tab: 44px; --indicator-width: 104px; --indicator-step: 44px; grid-template-columns: var(--selected-tab) var(--inactive-tab) var(--inactive-tab); width: 200px; padding: 3px; gap: 0; border-radius: 99px; background: #ffffff0b; border: 1px solid #ffffff20; transition: grid-template-columns .38s cubic-bezier(.22,.8,.25,1); }
+.icon-nav::before { content: ''; box-sizing: border-box; position: absolute; top: 3px; bottom: 3px; left: 3px; width: var(--indicator-width); border-radius: 99px; background: linear-gradient(145deg,#ffffff30,#ffffff15); border: 1px solid #ffffff18; box-shadow: inset 0 1px 1px #ffffff45,0 3px 8px #0005; z-index: 0; transform: translateX(calc(var(--active-tab,0) * var(--indicator-step))); transition: transform .38s cubic-bezier(.22,.8,.25,1); pointer-events: none; }
+.icon-nav[data-active-index="1"] { --active-tab: 1; grid-template-columns: var(--inactive-tab) var(--selected-tab) var(--inactive-tab); }
+.icon-nav[data-active-index="2"] { --active-tab: 2; grid-template-columns: var(--inactive-tab) var(--inactive-tab) var(--selected-tab); }
+.icon-nav > a { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; width: 100%; min-width: 0; height: 44px; padding: 0; border-radius: 99px; color: #bcbcbc; text-decoration: none; transition: color .22s; -webkit-tap-highlight-color: transparent; }
+.icon-nav > a:hover, .icon-nav > a.active, .icon-nav > a:active { background: transparent; box-shadow: none; transform: none; color: #fff; }
+.icon-nav > a .fa-icon { flex: 0 0 21px; display: block; width: 21px; height: 21px; pointer-events: none; transition: transform .23s cubic-bezier(.2,.65,.3,1); }
+@media(hover: hover) { .icon-nav > a:hover .fa-icon { transform: scale(1.12); } }
+.icon-nav > a:active .fa-icon { transform: scale(.91); }
+.icon-nav .nav-label { display: block; min-width: 0; max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; margin-left: 0; font-size: 13px; font-weight: 550; line-height: 1.2; transition: max-width .34s cubic-bezier(.22,.8,.25,1), margin-left .34s cubic-bezier(.22,.8,.25,1), opacity .16s ease; }
+.icon-nav > a.active .nav-label { max-width: 70px; opacity: 1; margin-left: 7px; transition-delay: 0s,0s,.06s; }
+.icon-nav > a:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+@media(max-width:600px) { .icon-nav { width: 100%; --selected-tab: minmax(0,3fr); --inactive-tab: minmax(0,2fr); --indicator-width: calc((100% - 6px) * .42857143); --indicator-step: 66.6667%; } .icon-nav > a { height: 46px; } }
+@media(prefers-reduced-motion:reduce) { .icon-nav > a:hover .fa-icon, .icon-nav > a:active .fa-icon { transform: none; } }
+
+.spotify-link .fa-icon { font-size: 25px; text-align: center; line-height: 25px; }
+.icon-nav > a .fa-icon { font-size: 19px; text-align: center; line-height: 21px; }
+@media(max-width:600px) { .app-icon .fa-icon { font-size: clamp(23px, 7vw, 31px); } }
+</style>
+</head>
+<body>
+<div class="site">
+<div class="window">
+<header><strong id="heading" hidden>about</strong>
+<aside class="now-playing" id="now-playing" aria-label="Spotify listening status" data-state="connecting">
+  <button type="button" class="island-toggle" id="island-toggle" aria-expanded="false" aria-controls="island-details" aria-label="Spotify: connecting" disabled>
+    <span class="album-art" aria-hidden="true"><span><i class="fa-solid fa-music" aria-hidden="true"></i></span><img id="album-cover" alt="" hidden></span>
+    <span class="track-info" id="track-info" aria-live="polite"><strong class="track-title" id="track-title">spotify</strong><span class="track-artist" id="track-artist">connecting…</span></span>
+    <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="island-details" id="island-details" aria-hidden="true" inert>
+    <div class="island-details-inner">
+      <div class="island-detail-content">
+        <div class="track-progress" id="track-progress" role="progressbar" aria-label="Song playback" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-fill" id="track-fill"></div></div>
+        <div class="track-times"><span id="track-elapsed">0:00</span><span id="track-duration">0:00</span></div>
+        <div class="music-links"><a class="spotify-link" id="spotify-link" target="_blank" rel="noopener noreferrer" aria-label="Open song on Spotify" title="Open on Spotify" hidden><i class="fa-brands fa-spotify fa-icon" aria-hidden="true"></i></a><a class="spotify-link" id="apple-music-link" target="_blank" rel="noopener noreferrer" aria-label="Find song on Apple Music" title="Find on Apple Music" hidden><i class="fa-brands fa-itunes-note fa-icon" aria-hidden="true"></i></a></div>
+      </div>
+    </div>
+  </div>
+</aside>
+<div class="london-clock" aria-label="Current London time and date"><time id="london-time">--:--</time><span class="london-date" id="london-date"></span></div>
+<nav class="icon-nav" aria-label="Navigation" data-active-index="0">
+  <a href="#about" aria-label="About" title="About"><i class="fa-solid fa-user fa-icon" aria-hidden="true"></i><span class="nav-label" aria-hidden="true">about</span></a>
+  <a href="#friends" aria-label="Friends" title="Friends"><i class="fa-solid fa-user-group fa-icon" aria-hidden="true"></i><span class="nav-label" aria-hidden="true">friends</span></a>
+  <a href="#socials" aria-label="Socials" title="Socials"><i class="fa-solid fa-share-nodes fa-icon" aria-hidden="true"></i><span class="nav-label" aria-hidden="true">Socials</span></a>
+</nav></header>
+<main>
+<section id="about"><div class="profile">
+<figure>
+<button type="button" class="avatar-stack" data-friend="riley" aria-label="Preview Riley’s profile picture"><span class="avatar"><span id="avatar-fallback">R</span><img class="profile-photo" id="discord-avatar" alt="Riley’s Discord profile picture" hidden></span><img class="decoration" id="discord-decoration" alt="" hidden></button><figcaption>riley</figcaption>
+</figure>
+<div class="bio-card"><p>hey! my name’s <strong>riley</strong> <em>she/her</em>. i’m a 17yo transgender college student from the UK. i’m an avid fan of the Pokémon franchise, Minecraft, and drowning myself in music</p><div class="bio-flag"><span class="flag-split"><img class="friend-flag" src="https://badge.les.bi/88x31/trans/lesbi/half/outset.png" alt="Transgender and lesbian pride flags" width="88" height="31"><a class="flag-half" href="https://lgbtqia.fandom.com/wiki/Transgender" target="_blank" rel="noopener noreferrer" title="Transgender wiki" aria-label="Transgender wiki (opens in new tab)"></a><a class="flag-half" href="https://lgbtqia.fandom.com/wiki/Lesbian" target="_blank" rel="noopener noreferrer" title="Lesbian wiki" aria-label="Lesbian wiki (opens in new tab)"></a></span></div></div>
+</div></section>
+<section id="friends" aria-label="Friends">
+<ul class="friend-list">
+  <li class="friend"><button type="button" class="friend-avatar" data-friend="Tara" aria-label="Preview Tara’s profile picture"><span aria-hidden="true">T</span><img src="https://cdn.discordapp.com/avatars/1313882765678350398/6646b026946346a173fef1a9d832d7a4.png?size=512" alt="" width="64" height="64" onerror="this.hidden=true"></button><span class="friend-info"><span class="friend-name">Tara</span><a class="flag-link" href="https://lgbtqia.fandom.com/wiki/Lesbian" target="_blank" rel="noopener noreferrer" title="Lesbian wiki" aria-label="Lesbian wiki (opens in new tab)"><img class="friend-flag" src="https://badge.les.bi/88x31/lesbi/lesbi/half/outset.png" alt="Lesbian pride flag" width="88" height="31"></a></span></li>
+  <li class="friend"><button type="button" class="friend-avatar" data-friend="nova" aria-label="Preview nova’s profile picture"><span aria-hidden="true">N</span><img src="https://cdn.discordapp.com/avatars/711720758023422013/0722b35397bf9b9e95dead0f7bc4b393.png?size=512" alt="" width="64" height="64" onerror="this.hidden=true"></button><span class="friend-info"><span class="friend-name">nova</span><a class="flag-link" href="https://lgbtqia.fandom.com/wiki/Bisexual" target="_blank" rel="noopener noreferrer" title="Bisexual wiki" aria-label="Bisexual wiki (opens in new tab)"><img class="friend-flag" src="https://badge.les.bi/88x31/bi/bi/half/outset.png" alt="Bisexual pride flag" width="88" height="31"></a></span></li>
+  <li class="friend"><button type="button" class="friend-avatar" data-friend="Charlie" aria-label="Preview Charlie’s profile picture"><span aria-hidden="true">C</span><img src="https://cdn.discordapp.com/avatars/1122594294100938832/a4a1ffc4897c5211326d70122a1bd487.png?size=512" alt="" width="64" height="64" onerror="this.hidden=true"></button><span class="friend-info"><span class="friend-name">Charlie</span><a class="flag-link" href="https://lgbtqia.fandom.com/wiki/Non-binary" target="_blank" rel="noopener noreferrer" title="Non-binary wiki" aria-label="Non-binary wiki (opens in new tab)"><img class="friend-flag" src="https://badge.les.bi/88x31/enby/enby/half/outset.png" alt="Nonbinary pride flag" width="88" height="31"></a></span></li>
+  <li class="friend"><button type="button" class="friend-avatar" data-friend="Aria" aria-label="Preview Aria’s profile picture"><span aria-hidden="true">A</span><img src="https://api.lanyard.rest/506950390839902208.png" alt="" width="64" height="64" onerror="this.hidden=true"></button><span class="friend-info"><span class="friend-name">Aria</span><span class="flag-split"><img class="friend-flag" src="https://badge.les.bi/88x31/trans/lesbi/half/outset.png" alt="Transgender and lesbian pride flags" width="88" height="31"><a class="flag-half" href="https://lgbtqia.fandom.com/wiki/Transgender" target="_blank" rel="noopener noreferrer" title="Transgender wiki" aria-label="Transgender wiki (opens in new tab)"></a><a class="flag-half" href="https://lgbtqia.fandom.com/wiki/Lesbian" target="_blank" rel="noopener noreferrer" title="Lesbian wiki" aria-label="Lesbian wiki (opens in new tab)"></a></span></span></li>
+</ul>
+</section>
+<section id="socials" aria-label="Social links">
+  <div class="contact-grid">
+    <a class="contact-app" href="https://discord.com/users/1142433636822548601" target="_blank" rel="noopener noreferrer" aria-label="Discord profile (opens in new tab)">
+      <span class="app-icon"><i class="fa-brands fa-discord fa-icon" aria-hidden="true"></i></span><span class="contact-label">discord</span>
+    </a>
+    <a class="contact-app" href="https://tiktok.com/@2rileeey" target="_blank" rel="noopener noreferrer" aria-label="TikTok profile (opens in new tab)">
+      <span class="app-icon"><i class="fa-brands fa-tiktok fa-icon" aria-hidden="true"></i></span><span class="contact-label">tiktok</span>
+    </a>
+    <a class="contact-app" href="https://open.spotify.com/user/31kcl3foiantv5wvv4cryp2k5pbi" target="_blank" rel="noopener noreferrer" aria-label="Spotify profile (opens in new tab)">
+      <span class="app-icon"><i class="fa-brands fa-spotify fa-icon" aria-hidden="true"></i></span><span class="contact-label">spotify</span>
+    </a>
+  
+    <a class="contact-app" href="https://pin.it/8MHOzNyYW" target="_blank" rel="noopener noreferrer" aria-label="Pinterest profile (opens in new tab)"><span class="app-icon"><i class="fa-brands fa-pinterest fa-icon" aria-hidden="true"></i></span><span class="contact-label">pinterest</span></a>
+    <a class="contact-app" href="https://github.com/rocketing" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in new tab)"><span class="app-icon"><i class="fa-brands fa-github fa-icon" aria-hidden="true"></i></span><span class="contact-label">github</span></a>
+    <a class="contact-app" href="https://namemc.com/9om" target="_blank" rel="noopener noreferrer" aria-label="NameMC profile (opens in new tab)"><span class="app-icon"><i class="fa-solid fa-cube fa-icon" aria-hidden="true"></i></span><span class="contact-label">namemc</span></a>
+    <a class="contact-app" href="mailto:hello@riley.cafe" aria-label="Email Riley"><span class="app-icon"><i class="fa-solid fa-envelope fa-icon" aria-hidden="true"></i></span><span class="contact-label">email</span></a>
+    <a class="contact-app" href="https://youtube.com/@2riley" target="_blank" rel="noopener noreferrer" aria-label="YouTube profile (opens in new tab)"><span class="app-icon"><i class="fa-brands fa-youtube fa-icon" aria-hidden="true"></i></span><span class="contact-label">youtube</span></a>
+  </div>
+</section>
+</main>
+
+</div>
+</div>
+<script>
+function updateNav() {
+ if (location.hash === '#contact') history.replaceState(null, '', '#socials');
+ const page = ['about','friends','socials'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'about';
+ document.getElementById('heading').textContent = page;
+ document.querySelector('.icon-nav').dataset.activeIndex = String(['about','friends','socials'].indexOf(page));
+ document.querySelectorAll('nav a').forEach(a => { const active = a.hash === '#' + page; a.classList.toggle('active', active); if(active) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+}
+window.addEventListener('hashchange', updateNav); updateNav();
+
+const discordId = '1142433636822548601';
+const cdn = 'https://cdn.discordapp.com';
+const avatar = document.getElementById('discord-avatar');
+const decoration = document.getElementById('discord-decoration');
+const fallback = document.getElementById('avatar-fallback');
+avatar.onload = () => { avatar.hidden = false; fallback.hidden = true; };
+avatar.onerror = () => { avatar.hidden = true; fallback.hidden = false; };
+decoration.onload = () => { decoration.hidden = false; };
+decoration.onerror = () => { decoration.hidden = true; };
+function updateDiscordProfile(user) {
+  if (!user) return;
+  const defaultIndex = user.discriminator && user.discriminator !== '0' ? Number(user.discriminator) % 5 : Number((BigInt(discordId) >> 22n) % 6n);
+  const url = user.avatar ? `${cdn}/avatars/${discordId}/${user.avatar}.${user.avatar.startsWith('a_') ? 'gif' : 'png'}?size=512` : `${cdn}/embed/avatars/${defaultIndex}.png`;
+  if (avatar.getAttribute('src') !== url) avatar.src = url;
+  const asset = user.avatar_decoration_data?.asset || (typeof user.avatar_decoration === 'string' ? user.avatar_decoration : user.avatar_decoration?.asset);
+  if (asset) {
+   const decoUrl = `${cdn}/avatar-decoration-presets/${asset}.png?size=256&passthrough=true`;
+   if (decoration.getAttribute('src') !== decoUrl) decoration.src = decoUrl;
+  } else { decoration.hidden = true; decoration.removeAttribute('src'); }
+}
+
+const $ = id => document.getElementById(id);
+const player = $('now-playing');
+const cover = $('album-cover');
+const spotifyLink = $('spotify-link');
+const appleMusicLink = $('apple-music-link');
+const appleMusicCache = new Map();
+const islandToggle = $('island-toggle');
+const islandDetails = $('island-details');
+function setIslandExpanded(expanded) {
+  if (expanded && !track) return;
+  player.classList.toggle('is-expanded', expanded);
+  islandToggle.setAttribute('aria-expanded', String(expanded));
+  islandToggle.setAttribute('aria-label', expanded ? 'Collapse Spotify now playing' : 'Expand Spotify now playing');
+  islandDetails.setAttribute('aria-hidden', String(!expanded));
+  islandDetails.inert = !expanded;
+}
+islandToggle.addEventListener('click', () => setIslandExpanded(!player.classList.contains('is-expanded')));
+document.addEventListener('pointerdown', event => {
+  if (!player.hidden && !player.contains(event.target)) setIslandExpanded(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && player.classList.contains('is-expanded')) {
+    setIslandExpanded(false);
+    islandToggle.focus();
+  }
+});
+let track = null;
+let trackKey = '';
+let presenceRevision = 0;
+let socketReady = false;
+let fetching = false;
+let reconnectDelay = 3000;
+let lastPresence = 0;
+
+cover.onload = () => { if (track && cover.getAttribute('src')) cover.hidden = false; };
+cover.onerror = () => { cover.hidden = true; };
+
+function formatTime(ms) {
+  const seconds = Math.max(0, Math.floor(ms / 1000));
+  return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+}
+function hideTrack(state = 'idle') {
+  setIslandExpanded(false);
+  track = null;
+  trackKey = '';
+  player.hidden = false;
+  player.dataset.state = state;
+  $('heading').hidden = true;
+  islandToggle.disabled = true;
+  islandToggle.setAttribute('aria-label', state === 'error' ? 'Spotify: connection unavailable' : 'Spotify: not listening');
+  $('track-title').textContent = 'spotify';
+  $('track-artist').textContent = state === 'error' ? 'connection unavailable' : state === 'waiting' ? 'waiting for next song' : 'not listening';
+  cover.hidden = true;
+  cover.removeAttribute('src');
+  spotifyLink.hidden = true;
+  spotifyLink.removeAttribute('href');
+  appleMusicLink.hidden = true;
+  appleMusicLink.removeAttribute('href');
+  $('track-fill').style.width = '0%';
+}
+function updateProgress() {
+  if (!track) return;
+  const duration = track.end - track.start;
+  const elapsed = Math.max(0, Math.min(duration, Date.now() - track.start));
+  const fraction = Math.max(0, Math.min(100, elapsed / duration * 100));
+  $('track-fill').style.width = fraction + '%';
+  $('track-progress').setAttribute('aria-valuenow', String(Math.round(fraction)));
+  $('track-elapsed').textContent = formatTime(elapsed);
+  $('track-duration').textContent = formatTime(duration);
+  if (!socketReady && Date.now() - lastPresence > 30000) hideTrack('error');
+  else if (Date.now() > track.end + 2000) hideTrack('waiting');
+}
+function normalizedMusicName(value) {
+  return String(value || '').normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+function updateAppleMusicLink(spotify, key) {
+  const song = String(spotify.song || '').trim();
+  const artist = String(spotify.artist || '').split(';')[0].trim();
+  if (!song) { appleMusicLink.hidden = true; appleMusicLink.removeAttribute('href'); return; }
+  const term = [song, artist].filter(Boolean).join(' ');
+  appleMusicLink.href = 'https://music.apple.com/gb/search?term=' + encodeURIComponent(term);
+  appleMusicLink.title = 'Find on Apple Music';
+  appleMusicLink.setAttribute('aria-label', 'Find song on Apple Music');
+  appleMusicLink.hidden = false;
+  const cacheKey = spotify.track_id || term;
+  function applyMatch(url) {
+    if (trackKey !== key) return;
+    appleMusicLink.href = url;
+    appleMusicLink.title = 'Open on Apple Music';
+    appleMusicLink.setAttribute('aria-label', 'Open song on Apple Music');
+  }
+  if (appleMusicCache.has(cacheKey)) { applyMatch(appleMusicCache.get(cacheKey)); return; }
+  if (!artist) return;
+  const query = new URLSearchParams({term, country:'GB', media:'music', entity:'song', limit:'25'});
+  const requestedDuration = Number(spotify.timestamps?.end) - Number(spotify.timestamps?.start);
+  fetch('https://itunes.apple.com/search?' + query.toString(), {signal: AbortSignal.timeout(6000)})
+    .then(response => { if (!response.ok) throw new Error('Apple search unavailable'); return response.json(); })
+    .then(data => {
+      const exactTitle = normalizedMusicName(song);
+      const primaryArtist = normalizedMusicName(artist);
+      const album = normalizedMusicName(spotify.album);
+      const matches = (Array.isArray(data.results) ? data.results : []).filter(result => {
+        const resultArtist = normalizedMusicName(result.artistName);
+        return result.kind === 'song'
+          && normalizedMusicName(result.trackName) === exactTitle
+          && (resultArtist === primaryArtist || resultArtist.startsWith(primaryArtist + ' '))
+          && (!Number.isFinite(requestedDuration) || (Number.isFinite(result.trackTimeMillis) && Math.abs(result.trackTimeMillis - requestedDuration) <= 8000))
+          && /^\d+$/.test(String(result.trackId)) && /^\d+$/.test(String(result.collectionId));
+      });
+      matches.sort((a,b) => Number(normalizedMusicName(b.collectionName) === album) - Number(normalizedMusicName(a.collectionName) === album) || Math.abs(a.trackTimeMillis - requestedDuration) - Math.abs(b.trackTimeMillis - requestedDuration));
+      const match = matches[0];
+      if (!match) return;
+      const url = 'https://music.apple.com/gb/album/' + match.collectionId + '?i=' + match.trackId;
+      appleMusicCache.set(cacheKey, url);
+      applyMatch(url);
+    }).catch(() => {  });
+}
+function updateSpotify(data) {
+  const spotify = data?.spotify;
+  if (!data?.listening_to_spotify || !spotify) { hideTrack(); return; }
+  const start = Number(spotify.timestamps?.start);
+  const end = Number(spotify.timestamps?.end);
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start || end < Date.now() - 2000) { hideTrack(); return; }
+  const key = [spotify.track_id, spotify.song, spotify.artist, start].join('|');
+  track = {start, end};
+  if (key !== trackKey) {
+    trackKey = key;
+    updateAppleMusicLink(spotify, key);
+    $('track-title').textContent = spotify.song || 'Unknown song';
+    $('track-artist').textContent = (spotify.artist || 'Unknown artist').replace(/\s*;\s*/g, ', ');
+    const art = typeof spotify.album_art_url === 'string' && /^https:\/\//.test(spotify.album_art_url) ? spotify.album_art_url : '';
+    if (cover.getAttribute('src') !== art) {
+      cover.hidden = true;
+      if (art) cover.src = art; else cover.removeAttribute('src');
+    }
+    if (typeof spotify.track_id === 'string' && /^[a-zA-Z0-9]+$/.test(spotify.track_id)) {
+      spotifyLink.href = 'https://open.spotify.com/track/' + spotify.track_id;
+      spotifyLink.hidden = false;
+    } else {
+      spotifyLink.hidden = true;
+      spotifyLink.removeAttribute('href');
+    }
+    const info = $('track-info');
+    info.classList.remove('changed');
+    void info.offsetWidth;
+    info.classList.add('changed');
+    $('track-fill').style.transition = 'none';
+    updateProgress();
+    void $('track-fill').offsetWidth;
+    $('track-fill').style.removeProperty('transition');
+  }
+  player.hidden = false;
+  player.dataset.state = 'playing';
+  $('heading').hidden = true;
+  islandToggle.disabled = false;
+  islandToggle.setAttribute('aria-label', player.classList.contains('is-expanded') ? 'Collapse Spotify now playing' : 'Expand Spotify now playing');
+  updateProgress();
+}
+
+function applyPresence(data) {
+  if (!data?.discord_user) return;
+  lastPresence = Date.now();
+  updateDiscordProfile(data.discord_user);
+  updateSpotify(data);
+}
+
+async function refreshPresence() {
+  if (socketReady || fetching) return;
+  fetching = true;
+  const revision = presenceRevision;
+  try {
+    const response = await fetch('https://api.lanyard.rest/v1/users/' + discordId, {cache:'no-store', signal: AbortSignal.timeout(8000)});
+    if (!response.ok) throw new Error('Lanyard unavailable');
+    const result = await response.json();
+    if (!result.success || !result.data) throw new Error('Presence unavailable');
+    if (revision === presenceRevision && !socketReady) applyPresence(result.data);
+  } catch (error) {
+    if (!socketReady && Date.now() - lastPresence > 30000) hideTrack('error');
+    console.warn('Could not refresh Lanyard presence:', error);
+  } finally { fetching = false; }
+}
+
+function connectLanyard() {
+  let socket;
+  try { socket = new WebSocket('wss://api.lanyard.rest/socket'); }
+  catch { setTimeout(connectLanyard, 15000); return; }
+  let heartbeat;
+  const initDeadline = setTimeout(() => { if (!socketReady) socket.close(); }, 10000);
+  socket.onmessage = event => {
+    let message;
+    try { message = JSON.parse(event.data); } catch { return; }
+    if (message.op === 1) {
+      clearInterval(heartbeat);
+      const interval = Number(message.d?.heartbeat_interval) || 30000;
+      socket.send(JSON.stringify({op: 2, d: {subscribe_to_id: discordId}}));
+      heartbeat = setInterval(() => {
+        if (socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({op: 3}));
+      }, interval);
+    } else if (message.op === 0 && ['INIT_STATE','PRESENCE_UPDATE'].includes(message.t)) {
+      const presence = message.d?.discord_user ? message.d : message.d?.[discordId];
+      if (!presence?.discord_user) return;
+      clearTimeout(initDeadline);
+      socketReady = true;
+      reconnectDelay = 3000;
+      presenceRevision++;
+      applyPresence(presence);
+    }
+  };
+  socket.onerror = () => socket.close();
+  socket.onclose = () => {
+    clearTimeout(initDeadline);
+    clearInterval(heartbeat);
+    socketReady = false;
+    refreshPresence();
+    setTimeout(connectLanyard, reconnectDelay);
+    reconnectDelay = Math.min(reconnectDelay * 2, 30000);
+  };
+}
+
+refreshPresence();
+connectLanyard();
+setInterval(refreshPresence, 10000);
+setInterval(updateProgress, 250);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) { refreshPresence(); updateProgress(); }
+});
+</script>
+<div class="avatar-preview" id="avatar-preview" role="dialog" aria-modal="true" aria-label="Profile picture preview" hidden>
+  <div class="preview-panel">
+    <button type="button" class="preview-close" id="preview-close" aria-label="Close profile picture preview"><span class="preview-minus" aria-hidden="true"></span></button>
+    <div class="preview-image"><span class="preview-initial" id="preview-initial" aria-hidden="true"></span><img id="preview-photo" class="preview-photo" alt="" hidden></div>
+  </div>
+</div>
+<script>
+(() => {
+  const modal = document.getElementById('avatar-preview');
+  const photo = document.getElementById('preview-photo');
+  const initial = document.getElementById('preview-initial');
+  const close = document.getElementById('preview-close');
+  const site = document.querySelector('.site');
+  let opener = null;
+  let previousOverflow = '';
+  photo.onload = () => { if (!modal.hidden) photo.hidden = false; };
+  photo.onerror = () => { photo.hidden = true; };
+  function openPreview(button) {
+    opener = button;
+    const name = button.dataset.friend;
+    const image = button.querySelector('img');
+    modal.setAttribute('aria-label', name + '’s profile picture');
+    initial.textContent = name.charAt(0).toUpperCase();
+    photo.alt = name + '’s profile picture';
+    photo.hidden = true;
+    modal.hidden = false;
+    const source = image?.currentSrc || image?.getAttribute('src');
+    if (source) photo.src = source;
+    else photo.removeAttribute('src');
+    if (source && photo.complete && photo.naturalWidth > 0) photo.hidden = false;
+    previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    site.inert = true;
+    close.focus();
+  }
+  function closePreview() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    photo.hidden = true;
+    photo.removeAttribute('src');
+    site.inert = false;
+    document.body.style.overflow = previousOverflow;
+    opener?.focus();
+    opener = null;
+  }
+  document.querySelectorAll('button.friend-avatar, button.avatar-stack').forEach(button => button.addEventListener('click', () => openPreview(button)));
+  close.addEventListener('click', closePreview);
+  modal.addEventListener('click', event => { if (event.target === modal) closePreview(); });
+  document.addEventListener('keydown', event => {
+    if (modal.hidden) return;
+    if (event.key === 'Escape') { event.preventDefault(); closePreview(); }
+    if (event.key === 'Tab') { event.preventDefault(); close.focus(); }
+  });
+})();
+</script>
+
+<script>
+(() => {
+  const time = document.getElementById('london-time');
+  const date = document.getElementById('london-date');
+  const dateFormatter = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London',day:'numeric',month:'short'});
+  const formatter = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  function updateLondonTime() {
+    const now = new Date();
+    time.textContent = formatter.format(now);
+    const parts = dateFormatter.formatToParts(now);
+    date.textContent = parts.find(part => part.type === 'day').value + ' ' + parts.find(part => part.type === 'month').value.slice(0,3);
+    time.dateTime = now.toISOString();
+  }
+  updateLondonTime();
+  setInterval(updateLondonTime, 1000);
+})();
+</script>
+</body>
+</html>
