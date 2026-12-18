@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>riley's corner</title>
+<title>riley.cafe</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
 * { box-sizing: border-box; }
@@ -254,13 +254,65 @@ header > nav { grid-column: 3; grid-row: 1; justify-self: end; margin-left: 0; }
 .spotify-link .fa-icon { font-size: 25px; text-align: center; line-height: 25px; }
 .icon-nav > a .fa-icon { font-size: 19px; text-align: center; line-height: 21px; }
 @media(max-width:600px) { .app-icon .fa-icon { font-size: clamp(23px, 7vw, 31px); } }
+
+body { isolation: isolate; overflow-x: hidden; }
+body::before, body::after { content: ''; position: fixed; pointer-events: none; inset: -20%; z-index: -1; }
+body::before { background: radial-gradient(ellipse at 25% 30%, #333 0%, transparent 42%), radial-gradient(ellipse at 76% 75%, #242424 0%, transparent 45%); opacity: .55; animation: ambient-drift 26s ease-in-out infinite alternate; }
+body::after { background: radial-gradient(ellipse at 70% 20%, #353535 0%, transparent 40%), radial-gradient(ellipse at 30% 82%, #242424 0%, transparent 38%); opacity: .28; animation: ambient-drift 34s -12s ease-in-out infinite alternate-reverse; }
+@keyframes ambient-drift { 0% { transform: translate(-5%, -4%) scale(1); } 50% { transform: translate(5%, 5%) scale(1.12); } 100% { transform: translate(-2%, 5%) scale(1.04); } }
+.site { position: relative; z-index: 1; }
+.bio-card, .app-icon, .preview-panel { position: relative; isolation: isolate; }
+.friend { position: relative; isolation: isolate; }
+.window::after, .bio-card::after, .friend::after, .app-icon::after, .preview-panel::after { content: ''; position: absolute; z-index: 3; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(ellipse at var(--glass-x, 25%) var(--glass-y, 0%), #ffffff22 0%, #ffffff09 26%, transparent 60%); opacity: var(--glass-light, .15); transition: opacity .35s ease; }
+.window { --glass-light: .15; }
+.profile-avatar-wrap { position: relative; width: fit-content; margin: 0 auto; transition: transform .35s; }
+.profile-avatar-wrap .avatar-stack:hover { transform: none; }
+.presence-badge { position: absolute; right: 7%; bottom: 7%; width: clamp(22px, 15%, 28px); aspect-ratio: 1; display: grid; place-items: center; z-index: 5; border: 3px solid #181818; border-radius: 50%; background: #181818; box-shadow: 0 2px 6px #0008; }
+.presence-dot { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; background: #777; }
+.presence-badge[data-status="online"] .presence-dot { background: #3ba55d; }
+.presence-badge[data-status="idle"] .presence-dot { background: #f0b232; }
+.presence-badge[data-status="idle"] .presence-dot::after { content: ''; position: absolute; top: -12%; left: -12%; width: 70%; height: 70%; background: #181818; border-radius: 50%; }
+.presence-badge[data-status="dnd"] .presence-dot { background: #ed4245; }
+.presence-badge[data-status="dnd"] .presence-dot::after { content: ''; position: absolute; top: 42%; left: 23%; right: 23%; height: 16%; background: #181818; border-radius: 3px; }
+.presence-badge[data-status="offline"] .presence-dot { background: transparent; border: 3px solid #80848e; }
+.presence-badge[data-status="unknown"] .presence-dot { background: #626262; }
+#discord-status-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .profile-avatar-wrap:has(.avatar-stack:hover) { transform: scale(1.04) rotate(-2deg); } }
+.sound-controls { display: flex; justify-content: flex-end; padding: 0 16px 10px; }
+.sound-toggle { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #ffffff24; color: #bbb; background: #ffffff0a; cursor: pointer; font-size: 12px; transition: color .2s, background .2s, transform .2s; }
+.sound-toggle:hover { color: #fff; background: #ffffff20; }
+.sound-toggle:active { transform: scale(.93); }
+.sound-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+html.motion-pages main > section, html.motion-pages body:not(:has(section:target)) #about { display: none; animation: none; }
+html.motion-pages main > section.is-current, html.motion-pages body:not(:has(section:target)) #about.is-current { display: block; }
+html.motion-pages main > section.is-current.page-enter { animation: glass-page-in .38s cubic-bezier(.2,.75,.2,1) both; }
+@keyframes glass-page-in { from { opacity: 0; transform: translateX(var(--page-shift, 12px)) translateY(5px) scale(.985); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@media (max-width: 600px) { .sound-controls { padding: 0 12px 10px; } .sound-toggle { width: 36px; height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .window::after, .bio-card::after, .friend::after, .app-icon::after, .preview-panel::after { opacity: .15 !important; } body::before, body::after { transform: none; } }
+
+@property --window-border-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.window-border-sheen { display: none; }
+@supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  .window-border-sheen { display: block; position: absolute; inset: 0; padding: 1.5px; z-index: 6; border-radius: inherit; pointer-events: none; --window-border-angle: 0deg; background: conic-gradient(from var(--window-border-angle), transparent 0deg 270deg, #ffffff10 290deg, #ffffff9c 320deg, #ffffffef 336deg, #ffffff30 350deg, transparent 360deg); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude; animation: border-sweep 12s linear infinite; opacity: .75; }
+}
+@keyframes border-sweep { to { --window-border-angle: 360deg; } }
+.now-playing { position: relative; isolation: isolate; --album-glow-rgb: 215, 215, 215; transition: width .38s cubic-bezier(.22,1,.36,1), border-radius .38s, border-color .35s, box-shadow .55s; }
+.island-glow-art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(16px) saturate(1.25); transform: scale(1.28); opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+.now-playing[data-state="playing"].has-album-glow .island-glow-art { opacity: .32; }
+.now-playing[data-state="playing"].has-album-glow { border-color: rgba(var(--album-glow-rgb), .38); box-shadow: 0 4px 14px #0005, 0 0 17px rgba(var(--album-glow-rgb),.24), inset 0 1px 1px rgba(var(--album-glow-rgb),.26); }
+.now-playing[data-state="playing"].has-album-glow.is-expanded { border-color: rgba(var(--album-glow-rgb),.55); box-shadow: 0 4px 14px #0005, 0 0 22px rgba(var(--album-glow-rgb),.32), inset 0 1px 1px rgba(var(--album-glow-rgb),.3); }
+.now-playing[data-state="playing"].has-album-glow .track-title { color: #fff; text-shadow: 0 1px 3px #000a; }
+.now-playing[data-state="playing"].has-album-glow .track-artist { color: #e5e5e5; text-shadow: 0 1px 3px #000a; }
+@media(prefers-reduced-motion: reduce) { .window-border-sheen { animation: none; opacity: .4; } }
 </style>
 </head>
 <body>
 <div class="site">
 <div class="window">
+<span class="window-border-sheen" aria-hidden="true"></span>
 <header><strong id="heading" hidden>about</strong>
 <aside class="now-playing" id="now-playing" aria-label="Spotify listening status" data-state="connecting">
+  <img class="island-glow-art" id="island-glow-art" alt="" aria-hidden="true" hidden>
   <button type="button" class="island-toggle" id="island-toggle" aria-expanded="false" aria-controls="island-details" aria-label="Spotify: connecting" disabled>
     <span class="album-art" aria-hidden="true"><span><i class="fa-solid fa-music" aria-hidden="true"></i></span><img id="album-cover" alt="" hidden></span>
     <span class="track-info" id="track-info" aria-live="polite"><strong class="track-title" id="track-title">spotify</strong><span class="track-artist" id="track-artist">connecting…</span></span>
@@ -285,9 +337,9 @@ header > nav { grid-column: 3; grid-row: 1; justify-self: end; margin-left: 0; }
 <main>
 <section id="about"><div class="profile">
 <figure>
-<button type="button" class="avatar-stack" data-friend="riley" aria-label="Preview Riley’s profile picture"><span class="avatar"><span id="avatar-fallback">R</span><img class="profile-photo" id="discord-avatar" alt="Riley’s Discord profile picture" hidden></span><img class="decoration" id="discord-decoration" alt="" hidden></button><figcaption>riley</figcaption>
+<div class="profile-avatar-wrap"><button type="button" class="avatar-stack" data-friend="riley" aria-label="Preview Riley’s profile picture"><span class="avatar"><span id="avatar-fallback">R</span><img class="profile-photo" id="discord-avatar" alt="Riley’s Discord profile picture" hidden></span><img class="decoration" id="discord-decoration" alt="" hidden></button><span class="presence-badge" id="discord-status" data-status="unknown" role="status" aria-live="polite" title="Connecting…"><span class="presence-dot" aria-hidden="true"></span><span id="discord-status-label">connecting…</span></span></div><figcaption>riley</figcaption>
 </figure>
-<div class="bio-card"><p>hey! my name’s <strong>riley</strong> <em>she/her</em>. i’m a 17yo transgender college student from the UK. i’m an avid fan of the Pokémon franchise, Minecraft, and drowning myself in music</p><div class="bio-flag"><span class="flag-split"><img class="friend-flag" src="https://badge.les.bi/88x31/trans/lesbi/half/outset.png" alt="Transgender and lesbian pride flags" width="88" height="31"><a class="flag-half" href="https://lgbtqia.fandom.com/wiki/Transgender" target="_blank" rel="noopener noreferrer" title="Transgender wiki" aria-label="Transgender wiki (opens in new tab)"></a><a class="flag-half" href="https://lgbtqia.fandom.com/wiki/Lesbian" target="_blank" rel="noopener noreferrer" title="Lesbian wiki" aria-label="Lesbian wiki (opens in new tab)"></a></span></div></div>
+<div class="bio-card"><p>hey! my name’s <strong>riley</strong>. i’m a 17 year old transgender college student from the UK. i’m an avid fan of the Pokémon franchise, Minecraft, aviation disasters/short documentaries :3</p><div class="bio-flag"><span class="flag-split"><img class="friend-flag" src="https://badge.les.bi/88x31/trans/lesbi/half/outset.png" alt="Transgender and lesbian pride flags" width="88" height="31"><a class="flag-half" href="https://lgbtqia.fandom.com/wiki/Transgender" target="_blank" rel="noopener noreferrer" title="Transgender wiki" aria-label="Transgender wiki (opens in new tab)"></a><a class="flag-half" href="https://lgbtqia.fandom.com/wiki/Lesbian" target="_blank" rel="noopener noreferrer" title="Lesbian wiki" aria-label="Lesbian wiki (opens in new tab)"></a></span></div></div>
 </div></section>
 <section id="friends" aria-label="Friends">
 <ul class="friend-list">
@@ -295,6 +347,7 @@ header > nav { grid-column: 3; grid-row: 1; justify-self: end; margin-left: 0; }
   <li class="friend"><button type="button" class="friend-avatar" data-friend="nova" aria-label="Preview nova’s profile picture"><span aria-hidden="true">N</span><img src="https://cdn.discordapp.com/avatars/711720758023422013/2857b809dd3d419f23ba9e6202210bb3.webp?size=3072" alt="" width="64" height="64" onerror="this.hidden=true"></button><span class="friend-info"><span class="friend-name">nova</span><a class="flag-link" href="https://lgbtqia.fandom.com/wiki/Bisexual" target="_blank" rel="noopener noreferrer" title="Bisexual wiki" aria-label="Bisexual wiki (opens in new tab)"><img class="friend-flag" src="https://badge.les.bi/88x31/bi/bi/half/outset.png" alt="Bisexual pride flag" width="88" height="31"></a></span></li>
   <li class="friend"><button type="button" class="friend-avatar" data-friend="Charlie" aria-label="Preview Charlie’s profile picture"><span aria-hidden="true">C</span><img src="https://cdn.discordapp.com/avatars/1122594294100938832/a4a1ffc4897c5211326d70122a1bd487.png?size=512" alt="" width="64" height="64" onerror="this.hidden=true"></button><span class="friend-info"><span class="friend-name">Charlie</span><a class="flag-link" href="https://lgbtqia.fandom.com/wiki/Non-binary" target="_blank" rel="noopener noreferrer" title="Non-binary wiki" aria-label="Non-binary wiki (opens in new tab)"><img class="friend-flag" src="https://badge.les.bi/88x31/enby/enby/half/outset.png" alt="Nonbinary pride flag" width="88" height="31"></a></span></li>
   <li class="friend"><button type="button" class="friend-avatar" data-friend="Aria" aria-label="Preview Aria’s profile picture"><span aria-hidden="true">A</span><img src="https://api.lanyard.rest/506950390839902208.png" alt="" width="64" height="64" onerror="this.hidden=true"></button><span class="friend-info"><span class="friend-name">Aria</span><span class="flag-split"><img class="friend-flag" src="https://badge.les.bi/88x31/trans/lesbi/half/outset.png" alt="Transgender and lesbian pride flags" width="88" height="31"><a class="flag-half" href="https://lgbtqia.fandom.com/wiki/Transgender" target="_blank" rel="noopener noreferrer" title="Transgender wiki" aria-label="Transgender wiki (opens in new tab)"></a><a class="flag-half" href="https://lgbtqia.fandom.com/wiki/Lesbian" target="_blank" rel="noopener noreferrer" title="Lesbian wiki" aria-label="Lesbian wiki (opens in new tab)"></a></span></span></li>
+  <li class="friend"><button type="button" class="friend-avatar" data-friend="Lily" aria-label="Preview Lily’s profile picture"><span aria-hidden="true">L</span><img src="https://cdn.discordapp.com/avatars/1532783527416824020/cd6161345bd96bd0b8ec5a7ff6291ada.webp?size=1024" alt="" width="64" height="64" onerror="this.hidden=true"></button><span class="friend-info"><span class="friend-name">Lily</span><span class="flag-split"><img class="friend-flag" src="https://badge.les.bi/88x31/trans/lesbi/half/outset.png" alt="Transgender and lesbian pride flags" width="88" height="31"><a class="flag-half" href="https://lgbtqia.fandom.com/wiki/Transgender" target="_blank" rel="noopener noreferrer" title="Transgender wiki" aria-label="Transgender wiki (opens in new tab)"></a><a class="flag-half" href="https://lgbtqia.fandom.com/wiki/Lesbian" target="_blank" rel="noopener noreferrer" title="Lesbian wiki" aria-label="Lesbian wiki (opens in new tab)"></a></span></span></li>
 </ul>
 </section>
 <section id="socials" aria-label="Social links">
@@ -317,18 +370,141 @@ header > nav { grid-column: 3; grid-row: 1; justify-self: end; margin-left: 0; }
   </div>
 </section>
 </main>
+<div class="sound-controls"><button type="button" class="sound-toggle" id="sound-toggle" title="Mute transition sounds" aria-label="Mute transition sounds" aria-pressed="false"><i class="fa-solid fa-volume-low" aria-hidden="true"></i></button></div>
 
 </div>
 </div>
 <script>
+let soundMuted = false;
+let soundContext;
+let windBuffer;
+const soundToggle = document.getElementById('sound-toggle');
+try { soundMuted = localStorage.getItem('riley-sound-muted') === 'true'; } catch {}
+function updateSoundToggle() {
+  const label = soundMuted ? 'Unmute transition sounds' : 'Mute transition sounds';
+  soundToggle.title = label;
+  soundToggle.setAttribute('aria-label', label);
+  soundToggle.setAttribute('aria-pressed', String(soundMuted));
+  soundToggle.firstElementChild.className = 'fa-solid ' + (soundMuted ? 'fa-volume-xmark' : 'fa-volume-low');
+}
+updateSoundToggle();
+soundToggle.addEventListener('click', () => {
+  soundMuted = !soundMuted;
+  try { localStorage.setItem('riley-sound-muted', String(soundMuted)); } catch {}
+  updateSoundToggle();
+});
+function playWind() {
+  if (soundMuted) return;
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    soundContext ||= new Audio();
+    const context = soundContext;
+    if (!windBuffer) {
+      windBuffer = context.createBuffer(1, Math.ceil(context.sampleRate * .32), context.sampleRate);
+      const data = windBuffer.getChannelData(0);
+      let previous = 0;
+      for (let i = 0; i < data.length; i++) {
+        previous = previous * .82 + (Math.random() * 2 - 1) * .18;
+        data[i] = previous;
+      }
+    }
+    const play = () => {
+      const source = context.createBufferSource();
+      const filter = context.createBiquadFilter();
+      const gain = context.createGain();
+      const now = context.currentTime;
+      source.buffer = windBuffer;
+      filter.type = 'bandpass';
+      filter.Q.value = .55;
+      filter.frequency.setValueAtTime(560, now);
+      filter.frequency.exponentialRampToValueAtTime(1650, now + .12);
+      filter.frequency.exponentialRampToValueAtTime(380, now + .31);
+      gain.gain.setValueAtTime(.0001, now);
+      gain.gain.exponentialRampToValueAtTime(.12, now + .085);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + .31);
+      source.connect(filter).connect(gain).connect(context.destination);
+      source.onended = () => { source.disconnect(); filter.disconnect(); gain.disconnect(); };
+      source.start(now);
+    };
+    if (context.state === 'running') play();
+    else context.resume().then(play).catch(() => {});
+  } catch {}
+}
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const glassSelector = '.window, .bio-card, .friend, .app-icon, .preview-panel';
+let litGlass = [];
+let glassFrame = 0;
+let glassPointer = null;
+function resetGlass() {
+  litGlass.forEach(element => element.style.removeProperty('--glass-light'));
+  litGlass = [];
+  glassPointer = null;
+  cancelAnimationFrame(glassFrame);
+  glassFrame = 0;
+}
+document.addEventListener('pointermove', event => {
+  if (event.pointerType === 'touch' || reducedMotion.matches) return;
+  glassPointer = {x: event.clientX, y: event.clientY, target: event.target};
+  if (glassFrame) return;
+  glassFrame = requestAnimationFrame(() => {
+    glassFrame = 0;
+    if (!glassPointer) return;
+    const {x, y, target} = glassPointer;
+    const next = [];
+    for (let element = target instanceof Element ? target.closest(glassSelector) : null; element; element = element.parentElement?.closest(glassSelector)) {
+      const rect = element.getBoundingClientRect();
+      if (!rect.width || !rect.height) continue;
+      element.style.setProperty('--glass-x', ((x - rect.left) / rect.width * 100) + '%');
+      element.style.setProperty('--glass-y', ((y - rect.top) / rect.height * 100) + '%');
+      element.style.setProperty('--glass-light', element.classList.contains('window') ? '.65' : '.85');
+      next.push(element);
+    }
+    litGlass.filter(element => !next.includes(element)).forEach(element => element.style.removeProperty('--glass-light'));
+    litGlass = next;
+  });
+}, {passive:true});
+document.addEventListener('pointerleave', resetGlass);
+window.addEventListener('blur', resetGlass);
+
+const pages = ['about','friends','socials'];
+const pageMain = document.querySelector('main');
+let currentPage = null;
+let heightAnimation = null;
+document.documentElement.classList.add('motion-pages');
 function updateNav() {
  if (location.hash === '#contact') history.replaceState(null, '', '#socials');
- const page = ['about','friends','socials'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'about';
+ const page = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'about';
+ if (page !== currentPage) {
+   const previousPage = currentPage;
+   const initialHeight = pageMain.getBoundingClientRect().height;
+   heightAnimation?.cancel();
+   for (const id of pages) {
+     const section = document.getElementById(id);
+     section.classList.toggle('is-current', id === page);
+     section.classList.remove('page-enter');
+   }
+   const next = document.getElementById(page);
+   currentPage = page;
+   if (previousPage && !reducedMotion.matches) {
+     next.style.setProperty('--page-shift', pages.indexOf(page) > pages.indexOf(previousPage) ? '14px' : '-14px');
+     next.classList.add('page-enter');
+     const finalHeight = pageMain.getBoundingClientRect().height;
+     if (Math.abs(finalHeight - initialHeight) > 1 && pageMain.animate) {
+       heightAnimation = pageMain.animate([{height:initialHeight + 'px'},{height:finalHeight + 'px'}], {duration:380,easing:'cubic-bezier(.2,.75,.2,1)'});
+     }
+   }
+ }
  document.getElementById('heading').textContent = page;
  document.querySelector('.icon-nav').dataset.activeIndex = String(['about','friends','socials'].indexOf(page));
  document.querySelectorAll('nav a').forEach(a => { const active = a.hash === '#' + page; a.classList.toggle('active', active); if(active) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
 }
 window.addEventListener('hashchange', updateNav); updateNav();
+document.querySelectorAll('.icon-nav a').forEach(link => link.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (link.hash.slice(1) !== currentPage) playWind();
+}));
 
 const discordId = '1142433636822548601';
 const cdn = 'https://cdn.discordapp.com';
@@ -367,7 +543,11 @@ function setIslandExpanded(expanded) {
   islandDetails.setAttribute('aria-hidden', String(!expanded));
   islandDetails.inert = !expanded;
 }
-islandToggle.addEventListener('click', () => setIslandExpanded(!player.classList.contains('is-expanded')));
+islandToggle.addEventListener('click', () => {
+  const expanding = !player.classList.contains('is-expanded');
+  if (expanding && track) playWind();
+  setIslandExpanded(expanding);
+});
 document.addEventListener('pointerdown', event => {
   if (!player.hidden && !player.contains(event.target)) setIslandExpanded(false);
 });
@@ -385,8 +565,78 @@ let fetching = false;
 let reconnectDelay = 3000;
 let lastPresence = 0;
 
-cover.onload = () => { if (track && cover.getAttribute('src')) cover.hidden = false; };
-cover.onerror = () => { cover.hidden = true; };
+const glowArt = $('island-glow-art');
+const glowCache = new Map();
+let glowRevision = 0;
+function clearAlbumGlow() {
+  glowRevision++;
+  player.classList.remove('has-album-glow');
+  player.style.removeProperty('--album-glow-rgb');
+  glowArt.hidden = true;
+  glowArt.removeAttribute('src');
+}
+function albumGlowColor(pixels) {
+  const buckets = Array.from({length:12}, () => ({score:0,r:0,g:0,b:0}));
+  let neutral = 0, count = 0;
+  for (let i = 0; i < pixels.length; i += 4) {
+    if (pixels[i+3] < 128) continue;
+    const r = pixels[i], g = pixels[i+1], b = pixels[i+2];
+    const max = Math.max(r,g,b), min = Math.min(r,g,b), delta = max-min;
+    neutral += (r+g+b)/3; count++;
+    if (max < 30 || delta < 12) continue;
+    let hue = max === r ? (g-b)/delta : max === g ? 2+(b-r)/delta : 4+(r-g)/delta;
+    hue = (hue+6)%6;
+    const bucket = buckets[Math.floor(hue*2)];
+    const score = delta * (.35 + max/255);
+    bucket.score += score;
+    bucket.r += r*score; bucket.g += g*score; bucket.b += b*score;
+  }
+  const best = buckets.reduce((a,b) => b.score > a.score ? b : a);
+  if (!best.score) {
+    const gray = Math.round(Math.max(135, Math.min(225, count ? neutral/count : 215)));
+    return [gray,gray,gray].join(', ');
+  }
+  const rgb = [best.r,best.g,best.b].map(value => value/best.score);
+  const peak = Math.max(...rgb);
+  return rgb.map(value => Math.round(Math.min(255,value*Math.max(1,185/peak)*.9+15))).join(', ');
+}
+function setAlbumGlow(url) {
+  clearAlbumGlow();
+  if (!url) return;
+  const revision = glowRevision;
+  glowArt.src = url;
+  glowArt.hidden = false;
+  player.classList.add('has-album-glow');
+  const applyColor = color => {
+    if (revision === glowRevision && track && cover.getAttribute('src') === url) {
+      player.style.setProperty('--album-glow-rgb', color);
+    }
+  };
+  if (glowCache.has(url)) { applyColor(glowCache.get(url)); return; }
+  const sample = new Image();
+  sample.crossOrigin = 'anonymous';
+  sample.onload = () => {
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 24;
+      const context = canvas.getContext('2d', {willReadFrequently:true});
+      if (!context) return;
+      context.drawImage(sample,0,0,24,24);
+      const color = albumGlowColor(context.getImageData(0,0,24,24).data);
+      if (glowCache.size >= 24) glowCache.delete(glowCache.keys().next().value);
+      glowCache.set(url,color);
+      applyColor(color);
+    } catch {}
+  };
+  sample.src = url;
+}
+cover.onload = () => {
+  if (track && cover.getAttribute('src')) {
+    cover.hidden = false;
+    setAlbumGlow(cover.getAttribute('src'));
+  }
+};
+cover.onerror = () => { cover.hidden = true; clearAlbumGlow(); };
 
 function formatTime(ms) {
   const seconds = Math.max(0, Math.floor(ms / 1000));
@@ -405,6 +655,7 @@ function hideTrack(state = 'idle') {
   $('track-artist').textContent = state === 'error' ? 'connection unavailable' : state === 'waiting' ? 'waiting for next song' : 'not listening';
   cover.hidden = true;
   cover.removeAttribute('src');
+  clearAlbumGlow();
   spotifyLink.hidden = true;
   spotifyLink.removeAttribute('href');
   appleMusicLink.hidden = true;
@@ -420,7 +671,7 @@ function updateProgress() {
   $('track-progress').setAttribute('aria-valuenow', String(Math.round(fraction)));
   $('track-elapsed').textContent = formatTime(elapsed);
   $('track-duration').textContent = formatTime(duration);
-  if (!socketReady && Date.now() - lastPresence > 30000) hideTrack('error');
+  if (!socketReady && Date.now() - lastPresence > 30000) { hideTrack('error'); updateDiscordStatus('unknown'); }
   else if (Date.now() > track.end + 2000) hideTrack('waiting');
 }
 function normalizedMusicName(value) {
@@ -483,6 +734,7 @@ function updateSpotify(data) {
     $('track-artist').textContent = (spotify.artist || 'Unknown artist').replace(/\s*;\s*/g, ', ');
     const art = typeof spotify.album_art_url === 'string' && /^https:\/\//.test(spotify.album_art_url) ? spotify.album_art_url : '';
     if (cover.getAttribute('src') !== art) {
+      clearAlbumGlow();
       cover.hidden = true;
       if (art) cover.src = art; else cover.removeAttribute('src');
     }
@@ -510,10 +762,20 @@ function updateSpotify(data) {
   updateProgress();
 }
 
+function updateDiscordStatus(status) {
+  const labels = {online:'online',idle:'idle',dnd:'do not disturb',offline:'offline',unknown:'status unavailable'};
+  const valid = Object.prototype.hasOwnProperty.call(labels, status) ? status : 'unknown';
+  const badge = $('discord-status');
+  const label = $('discord-status-label');
+  badge.dataset.status = valid;
+  badge.title = labels[valid];
+  if (label.textContent !== labels[valid]) label.textContent = labels[valid];
+}
 function applyPresence(data) {
   if (!data?.discord_user) return;
   lastPresence = Date.now();
   updateDiscordProfile(data.discord_user);
+  updateDiscordStatus(data.discord_status);
   updateSpotify(data);
 }
 
@@ -528,7 +790,7 @@ async function refreshPresence() {
     if (!result.success || !result.data) throw new Error('Presence unavailable');
     if (revision === presenceRevision && !socketReady) applyPresence(result.data);
   } catch (error) {
-    if (!socketReady && Date.now() - lastPresence > 30000) hideTrack('error');
+    if (!socketReady && Date.now() - lastPresence > 30000) { hideTrack('error'); updateDiscordStatus('unknown'); }
     console.warn('Could not refresh Lanyard presence:', error);
   } finally { fetching = false; }
 }
@@ -596,6 +858,7 @@ document.addEventListener('visibilitychange', () => {
   photo.onload = () => { if (!modal.hidden) photo.hidden = false; };
   photo.onerror = () => { photo.hidden = true; };
   function openPreview(button) {
+    playWind();
     opener = button;
     const name = button.dataset.friend;
     const image = button.querySelector('img');
